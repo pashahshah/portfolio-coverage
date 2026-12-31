@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio coverage for Alumni Ventures (concept demo)</title>
+<meta name="description" content="A concept for Corgi’s partner funds: which of a fund’s companies does Corgi name as customers, and what could the rest be worth?">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#191919">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Portfolio coverage for Alumni Ventures (concept demo)">
+<meta property="og:description" content="Which of a fund’s companies does Corgi name as customers, and what could the rest be worth? By Parshva Shah. Not affiliated with Corgi or Alumni Ventures.">
+<meta property="og:url" content="https://pashahshah.github.io/portfolio-coverage/">
+<meta property="og:image" content="https://pashahshah.github.io/portfolio-coverage/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="3 of these 40 Alumni Ventures companies are named Corgi customers, above a roof of shingles with one shingle per company.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="disclaimer">
+  <p>Concept demo by Parshva. Not affiliated with anything (yet) :)</p>
+</header>
+
+<main>
+  <section class="sky" aria-labelledby="headline">
+    <div class="wrap">
+      <h1 id="headline" tabindex="-1"></h1>
+      <p class="lede" id="lede"></p>
+      <div class="frame">
+        <ul class="legend" id="legend"></ul>
+        <div id="roof" class="roof" role="group" aria-label="Companies by status" aria-describedby="roof-keys"></div>
+        <div class="roof-foot">
+          <p id="sample-of"></p>
+          <p class="fine">Select an empty shingle to try an invite.<span class="vh" id="roof-keys"> Use the arrow keys to move between companies.</span></p>
+          <button class="btn btn-text" id="reset" hidden>Reset demo</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="cost-h">
+   <div class="wrap">
+    <div class="cost">
+      <div>
+        <h2 id="cost-h"></h2>
+        <p id="cost-if"></p>
+        <p class="cost-range" id="cost-range"></p>
+        <p class="cost-why">Most of these companies likely have insurance elsewhere today. This is what they could be worth to Corgi as their policies come up for renewal.</p>
+        <p class="fine" id="cost-note"></p>
+      </div>
+      <div>
+        <dl id="cost-bands"></dl>
+        <p class="gain" id="gain"></p>
+        <button class="btn" id="see" aria-expanded="false" aria-controls="data">See the data</button>
+      </div>
+    </div>
+    <div id="data" class="data" hidden>
+    <div class="table-head">
+      <div>
+        <h2 id="table-h" tabindex="-1">Portfolio companies</h2>
+        <p class="fine" id="slice"></p>
+      </div>
+      <div class="controls">
+        <label class="search"><span>Search name, sector, region or stage</span><input id="search" type="search" autocomplete="off"></label>
+        <label><span>Show</span><select id="filter"></select></label>
+        <label><span>Sort by</span><select id="sort">
+          <option value="name">Name</option><option value="status">Status</option><option value="stage">Stage</option><option value="headcount">People (estimate)</option><option value="date">Latest round</option>
+        </select></label>
+      </div>
+    </div>
+    <p class="fine count" id="count" role="status"></p>
+    <table id="list">
+      <thead><tr><th scope="col"><button class="sort" data-sort="name"><span>Company</span><svg width="10" height="7" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5"/></svg></button></th><th scope="col"><button class="sort" data-sort="stage"><span>Stage</span><svg width="10" height="7" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5"/></svg></button></th><th scope="col"><button class="sort" data-sort="date"><span>Last round</span><svg width="10" height="7" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5"/></svg></button></th><th scope="col" class="num"><button class="sort" data-sort="headcount"><span>People <span class="est">(estimate)</span></span><svg width="10" height="7" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5"/></svg></button></th><th scope="col" class="num">Founded</th><th scope="col"><button class="sort" data-sort="status"><span>Status</span><svg width="10" height="7" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5"/></svg></button></th><th scope="col" class="num">Yearly price estimate</th><th scope="col"><span class="vh">Action</span></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="more"><button class="btn" id="more" aria-controls="rows"></button></p>
+    <div id="empty" class="empty" hidden><p>No companies match.</p><button class="btn" id="clear">Show all companies</button></div>
+
+    <div class="sources">
+      <h2>Where the numbers come from</h2>
+      <div id="sources"></div>
+    </div>
+    </div>
+   </div>
+  </section>
+
+  <section class="band" aria-labelledby="funds-h">
+   <div class="wrap funds">
+    <div>
+      <h2 id="funds-h">Works for any fund</h2>
+      <p>This page needs two things: the fund’s company list, which these three publish, and Corgi’s customer list, which Corgi already has. All three have backed companies that Corgi names as customers.</p>
+    </div>
+    <div>
+      <table class="funds-table">
+        <thead><tr><th scope="col">Partner fund</th><th scope="col">Companies on its site</th><th scope="col">Named Corgi customers it backs</th></tr></thead>
+        <tbody id="funds"></tbody>
+      </table>
+      <p class="fine" id="funds-note"></p>
+    </div>
+   </div>
+  </section>
+
+  <section class="band contact" aria-labelledby="contact-h">
+   <div class="wrap">
+    <h2 id="contact-h">If you work at Corgi and this looks useful, I’d love to hear what you think.</h2>
+    <address>
+      <strong>Parshva Shah</strong>
+      <a href="mailto:parshva.shah@nyu.edu">parshva.shah@nyu.edu</a>
+      <a href="https://www.linkedin.com/in/parshvashah123" target="_blank" rel="noopener">linkedin.com/in/parshvashah123</a>
+    </address>
+   </div>
+  </section>
+</main>
+
+<footer class="foot"><p class="wrap">Concept demo by Parshva Shah. Not affiliated with Corgi or Alumni Ventures. Nothing on this page is a quote or an offer of insurance.</p></footer>
+
+<dialog id="dlg" aria-labelledby="dlg-h"><p id="dlg-status" role="status"></p><div id="dlg-body"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="data/alumni-ventures.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
